@@ -1,53 +1,213 @@
 # Real vs Fake Audio Detection
 
-Course project on detecting whether a speech clip is real or AI-generated.
+## Overview
 
-## Team
-- Santhosh Velayutham Venugopal
-- Raghul Sayee Kuppa Anandhachary Dhinakaran
+This project focuses on detecting whether a speech audio clip is **real (human)** or **fake (AI-generated)**. With the rapid advancement of speech synthesis and voice cloning technologies, distinguishing between authentic and synthetic audio has become increasingly important for applications such as fraud detection, media verification, and voice authentication.
 
-## Project Goal
-Build and compare:
-- Classical baselines on handcrafted acoustic features
-- CNN baseline on log-mel spectrograms
-- Hybrid dual-branch model combining both feature types
+We approach this as a **binary classification problem**, comparing multiple baseline models and proposing a **Hybrid Dual-Branch Model** that combines handcrafted acoustic features with deep learning representations.
 
-## Planned Datasets
-- ASVspoof 2021 DF
-- Deepfake-Eval-2024 audio
+---
 
-## Repository Structure
-real_fake_audio_detection/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── metadata/
-├── notebooks/
-├── src/
-│   ├── preprocess.py
-│   ├── features.py
-│   ├── data_loader.py
-│   ├── train_baselines.py
-│   ├── train_cnn.py
-│   ├── train_hybrid.py
-│   ├── evaluate.py
-│   └── utils.py
-├── outputs/
-│   ├── tables/
-│   ├── figures/
-│   └── predictions/
-├── models/
-├── report/
-├── requirements.txt
-└── README.md
+## Key Features
 
-## Setup
-python -m venv .venv
-source .venv/bin/activate
+* Binary classification: **Real vs Fake Audio**
+* Comparison of multiple models:
+
+  * Logistic Regression
+  * Support Vector Machine (SVM)
+  * XGBoost
+  * Convolutional Neural Network (CNN)
+* Proposed **Hybrid Dual-Branch Model**
+* Uses both:
+
+  * Handcrafted acoustic features (MFCC, spectral features, etc.)
+  * Log-Mel spectrograms
+* Evaluated on:
+
+  * **ASVspoof 2019 (DF)** dataset
+
+---
+
+## Model Architecture
+
+### 1. CNN Model
+
+* Input: Log-Mel Spectrogram
+* Learns time-frequency patterns from audio
+* Saved model:
+
+  * `best_cnn_full.pth`
+
+### 2. Hybrid Dual-Branch Model
+
+* **Branch 1:** Handcrafted acoustic features → Dense layers
+
+* **Branch 2:** Log-Mel spectrogram → CNN
+
+* Outputs are concatenated and passed to final classifier
+
+* Saved model:
+
+  * `best_hybrid_model.pth`
+
+
+---
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/RaghulSayee/fake-audio-detection.git
+cd fake-audio-detection
+```
+
+### 2. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-## First Milestone
-- Load ASVspoof data
-- Extract handcrafted features
-- Train Logistic Regression, SVM, and XGBoost baselines
-- Report Accuracy, Precision, Recall, F1, ROC-AUC, and confusion matrix
+Typical dependencies:
+
+* numpy
+* pandas
+* librosa
+* scikit-learn
+* torch
+* matplotlib
+
+---
+
+## Data Processing
+
+Audio preprocessing includes:
+
+* Resampling and normalization
+* Padding/trimming to fixed length
+* Feature extraction:
+
+  * **Handcrafted features**:
+
+    * MFCC, delta, delta-delta
+    * Spectral centroid, rolloff
+    * Zero-crossing rate, RMS
+  * **Log-Mel spectrograms**
+
+---
+
+## Training the Models
+
+To train models, run the respective notebooks:
+
+* Baseline + feature extraction:
+
+```bash
+jupyter notebook 2019-real-vs-fake-audio.ipynb
+```
+
+* CNN model:
+
+```bash
+jupyter notebook 2019-real-vs-fake-audio-cnn.ipynb
+```
+
+* Hybrid model:
+
+```bash
+jupyter notebook 2019-real-vs-fake-audio-hybrid.ipynb
+```
+
+---
+
+## Using our pretrained Models
+
+### 1. Load the CNN Model
+
+```python
+import torch
+
+model = torch.load("models/best_cnn_full.pth", map_location=torch.device('cpu'))
+model.eval()
+```
+
+### 2. Load the Hybrid Model
+
+```python
+model = torch.load("models/best_hybrid_model.pth", map_location=torch.device('cpu'))
+model.eval()
+```
+
+---
+
+## Inference Pipeline
+
+### Step-by-step:
+
+1. Load audio file
+2. Preprocess audio (normalize, pad/trim)
+3. Extract features:
+
+   * CNN → log-mel spectrogram
+   * Hybrid → both spectrogram + handcrafted features
+4. Convert to tensor
+5. Pass through model
+6. Interpret output:
+
+```python
+output = model(input_tensor)
+prediction = torch.argmax(output, dim=1)
+
+if prediction == 0:
+    print("Real Audio")
+else:
+    print("Fake Audio")
+```
+
+---
+
+## Evaluation Metrics
+
+Models are evaluated using:
+
+* Accuracy
+* Precision
+* Recall
+* F1-score
+* ROC-AUC
+* Confusion Matrix
+
+---
+
+## Results & Insights
+
+* Classical models provide strong baselines
+* CNN captures complex audio patterns
+* **Hybrid model performs best** by combining:
+
+  * Low-level acoustic cues
+  * High-level spectrogram features
+
+---
+
+## Challenges
+
+* Highly realistic synthetic speech
+* Noise and compression artifacts in real-world audio
+* Generalization to unseen fake audio
+
+---
+
+## References
+
+* ASVspoof 2019 Dataset
+* Recent research on speech deepfake detection 
+
+---
+
+## Authors
+
+* Santhosh Velayutham Venugopal
+* Raghul Sayee Kuppa Anandhachary Dhinakaran
+
+---
