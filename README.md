@@ -198,10 +198,16 @@ Models are evaluated using:
 
 ---
 
+
 ## References
 
-* ASVspoof 2019 Dataset
-* Recent research on speech deepfake detection 
+1. [A Survey on Speech Deepfake Detection, Apr 2024.](https://arxiv.org/abs/2404.13914)
+
+2. [Deepfake-Eval-2024: A Multi-Modal In-the-Wild Benchmark of Deepfakes Circulated in 2024](https://arxiv.org/html/2503.02857v2)
+
+3. [Generalizable Detection of Audio Deepfakes, July 2025.](https://arxiv.org/html/2507.01750v1)
+
+4. [Spectral and Self-Supervised Features Fusion for Robust Deepfake Speech Detection in the Era of Diffusion and Codec Models (2025)](https://arxiv.org/html/2507.20417v1)
 
 ---
 
