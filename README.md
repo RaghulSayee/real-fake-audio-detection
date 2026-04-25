@@ -103,7 +103,7 @@ To train models, run the respective notebooks:
 * Baseline + feature extraction:
 
 ```bash
-jupyter notebook 2019-real-vs-fake-audio.ipynb
+jupyter notebook 2019-real-vs-fake-audio-baselineClassifiers.ipynb
 ```
 
 * CNN model:
